@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+/code/bin/
+.DS_Store
+.vscode/
+.idea/
