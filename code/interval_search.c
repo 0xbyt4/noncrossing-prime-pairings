@@ -39,7 +39,9 @@ static int is_prime(uint64_t n) {
 #define T 63                      /* lengths 0, 2, ..., 126 are bits 0..63 */
 #define RING 256
 int main(int argc, char **argv) {
+    if (argc < 2) { fprintf(stderr, "usage: interval_search N\n"); return 2; }
     uint64_t N = strtoull(argv[1], 0, 10);
+    if (N < 1 || N > 3000000000ULL) { fprintf(stderr, "N must be between 1 and 3000000000 (a^2 + b^2 must fit in 64 bits)\n"); return 2; }
     static uint64_t g[RING];      /* g[i % RING] bit t  <=>  good(i, t), for an interval inside [1, N] */
     uint64_t maxlen = 0, argmax = 0, maxlen100 = 0, from1 = 0; long long hist[T + 1] = {0};
     time_t t0 = time(0);
@@ -66,7 +68,7 @@ int main(int argc, char **argv) {
         if (i % 10000000 == 0) { fprintf(stderr, "progress: %llu starts left, longest so far %llu, %lds\n", (unsigned long long)i, (unsigned long long)maxlen, (long)(time(0) - t0)); fflush(stderr); }
     }
     printf("N = %llu\n", (unsigned long long)N);
-    printf("longest interval found: %llu, first at start %llu (cap 126)\n", (unsigned long long)maxlen, (unsigned long long)argmax);
+    printf("longest interval found: %llu, largest start with this length: %llu (cap 126)\n", (unsigned long long)maxlen, (unsigned long long)argmax);
     printf("longest interval with start >= 100: %llu\n", (unsigned long long)maxlen100);
     printf("lengths m with {1..m} matchable:");
     for (int t = 1; t <= T; t++) if ((from1 >> t) & 1) printf(" %d", 2 * t);

@@ -27,7 +27,7 @@ static int isprime(uint64_t n) {
   for (int i = 0; i < 12; i++) { if (n % sp[i] == 0) return n == sp[i]; }
   uint64_t d = n - 1; int s = 0;
   while (!(d & 1)) { d >>= 1; s++; }
-  for (int i = 0; i < 12; i++) {  // deterministic for n < 3.3e24
+  for (int i = 0; i < 12; i++) {  // deterministic for every 64-bit n
     uint64_t x = powmod(sp[i], d, n);
     if (x == 1 || x == n - 1) continue;
     int ok = 0;
@@ -53,7 +53,9 @@ static inline void or_shift(bs *dst, const bs *src, int sh) {  // dst |= src << 
 }
 
 int main(int argc, char **argv) {
+  if (argc < 4) { fprintf(stderr, "usage: interval_search_chunked A C END\n"); return 2; }
   uint64_t A = strtoull(argv[1], 0, 10), C = strtoull(argv[2], 0, 10), END = strtoull(argv[3], 0, 10);
+  if (A < 1 || C < 1 || END < A || END > 3000000000ULL) { fprintf(stderr, "need 1 <= A <= END <= 3000000000 and C >= 1 (a^2 + b^2 must fit in 64 bits)\n"); return 2; }
   static bs ring[RING];
   memset(ring, 0, sizeof ring);
   uint64_t top = A + C + CAP + 2; if (top > END + 1) top = END + 1;  // positions beyond: treat as "window end" (only empty set)
@@ -87,7 +89,7 @@ int main(int argc, char **argv) {
     if (i == 0) break;
   }
   printf("starts [%llu, %llu)", (unsigned long long)A, (unsigned long long)(A + C));
-  printf("\nmax length for starts>=100: %d\nmax matchable length = %d (first found at start %llu), CAP=%d\n", 2 * maxt100, 2 * maxt,
+  printf("\nmax length for starts>=100: %d\nmax matchable length = %d (largest start with this length: %llu), CAP=%d\n", 2 * maxt100, 2 * maxt,
          (unsigned long long)argmax, CAP);
   printf("count of matchable intervals by length 2,4,...:");
   for (int t = 1; t <= maxt; t++) printf(" %lld", hist[t]);

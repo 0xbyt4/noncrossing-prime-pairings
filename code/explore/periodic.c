@@ -36,6 +36,7 @@ static inline void or_shift(bs *dst, const bs *src, int sh) {  // dst |= src << 
 }
 
 int main(int argc, char **argv) {
+  if (argc < 3) { fprintf(stderr, "usage: periodic A C S1 S2 ...\n"); return 2; }
   uint64_t A = strtoull(argv[1], 0, 10), C = strtoull(argv[2], 0, 10);
   NS = argc - 3;
   for (int t = 0; t < NS; t++) S[t] = strtoull(argv[3 + t], 0, 10);
