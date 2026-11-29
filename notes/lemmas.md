@@ -1,7 +1,7 @@
 # Lemmas
 
-All statements in this file are proved here in full, except where a step is
-marked as a computation.
+All lemmas in this file are proved here in full. Two applications use the
+result of a computation; they are marked "(computation)".
 
 ## Definitions
 
@@ -67,7 +67,7 @@ $m$ is the least element of $R$ above $m_0$, we get $s - 1 \leq m_0$. The
 number $s$ is odd because $s - 1$ is even. The converse is the construction
 of a valid pairing from its last block. $\blacksquare$
 
-With $m_0 = 56$: the conjecture $R \subseteq \{0, \dots, 56\}$ holds if and
+With $m_0 = 56$, which is in $R$ (computation): the conjecture $R \subseteq \{0, \dots, 56\}$ holds if and
 only if there is no arc $\{s, m\}$ with $s$ odd, $s \leq 57$, $s - 1 \in R$,
 $m \geq 58$, $s^2 + m^2$ prime and $\{s+1, \dots, m-1\}$ matchable.
 
@@ -113,7 +113,7 @@ run is a matchable interval inside $\{1, \dots, N\}$ and has at most $B$
 elements. Therefore $N \leq r + (r + 1) B$, which gives
 $r \geq (N - B)/(B + 1)$. $\blacksquare$
 
-With $N = 10^9$ and $B = 56$: a valid pairing of $\{1, \dots, 2n\}$ with
+With $N = 10^9$ and $B = 56$ (computation): a valid pairing of $\{1, \dots, 2n\}$ with
 $2n > 10^9$ has at least $17\,543\,859$ nested arcs that cross $10^9$.
 
 ## The case of sums
@@ -122,10 +122,11 @@ If the condition "$a^2 + b^2$ is prime" is replaced by "$a + b$ is prime",
 a valid non-crossing pairing of $\{1, \dots, 2n\}$ exists for every
 $n \geq 1$.
 
-*Proof.* By induction on $n$. By Bertrand's postulate there is a prime $p$
-with $2n < p < 4n$. Pair $k$ with $p - k$ for $p - 2n \leq k \leq 2n$. The
+*Proof.* By induction on $n$. The empty set, $n = 0$, has the empty pairing.
+Let $n \geq 1$. By Bertrand's postulate there is a prime $p$ with
+$2n < p < 4n$. Pair $k$ with $p - k$ for $p - 2n \leq k \leq 2n$. The
 number of these $k$ is $4n - p + 1$, which is even because $p$ is odd, and
 $k \neq p - k$ for the same reason. These arcs are nested around $p/2$, so
 they do not cross. The remaining numbers are $1, \dots, p - 2n - 1$. Their
-count is even, they lie to the left of every arc, and the induction
-hypothesis applies to them. $\blacksquare$
+count is even and less than $2n$, they lie to the left of every arc, and
+the induction hypothesis applies to them. $\blacksquare$

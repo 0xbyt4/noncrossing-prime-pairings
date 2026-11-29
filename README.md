@@ -13,9 +13,9 @@ pairing* splits them into $n$ pairs $\{a, b\}$ such that
 
 Let $a(n)$ be the number of valid pairings.
 
-**Conjecture.** $a(n) > 0$ exactly for $1 \leq n \leq 28$ with
+**Conjecture.** For $n \geq 1$, $a(n) > 0$ exactly when $n \leq 28$,
 $n \neq 6$ and $n \neq 11$. In particular $\{1, \dots, 56\}$ is the largest
-initial segment of the positive integers that has a valid pairing.
+set of the form $\{1, \dots, m\}$ that has a valid pairing.
 
 ## Data
 
@@ -44,16 +44,17 @@ One of the 24 valid pairings of $\{1, \dots, 56\}$:
 | Statement | Status |
 | --- | --- |
 | The values of $a(n)$ for $n \leq 30$ in the table | Verified by computation, by an interval recurrence and by a direct enumeration for $n \leq 14$ |
-| $a(n) = 0$ for $29 \leq n \leq 5 \cdot 10^8$ | Verified by computation, by two independent programs, together with Lemma 4 |
-| Inside $\{1, \dots, 10^9\}$ the longest interval of consecutive integers with a valid pairing has length 56, and it is $\{1, \dots, 56\}$ | Verified by computation, by two independent programs, together with Lemma 4 |
+| $a(n) = 0$ for $29 \leq n \leq 5 \cdot 10^8$ | Verified by computation, by two separate implementations of the same recurrence, together with Lemma 4 |
+| Inside $\{1, \dots, 10^9\}$ the longest interval of consecutive integers with a valid pairing has length 56, and it is $\{1, \dots, 56\}$ | Verified by computation, by two separate implementations of the same recurrence, together with Lemma 4 |
 | No nonempty interval with a valid pairing inside $\{1, \dots, 10^9\}$ starts at 51, 52, ..., 58 | Verified by computation, by one program |
 | A valid pairing of $\{1, \dots, 2n\}$ with $2n > 10^9$ has at least 17 543 859 nested arcs across $10^9$ | Proved (Lemma 5), given the computation above |
 | $a(n) = 0$ for every $n \geq 29$ | Open |
 
 The lemmas and their proofs are in [notes/lemmas.md](notes/lemmas.md).
 
-The two programs agree on the number of intervals with a valid pairing
-inside $\{1, \dots, 10^9\}$ for every length: 68 588 950 intervals of length
+The two C programs use the same recurrence. They differ in the primality
+test, in the length cap and in how they split the range. They agree on the
+number of intervals with a valid pairing inside $\{1, \dots, 10^9\}$ for every length: 68 588 950 intervals of length
 2, 6 517 869 of length 4, and so on up to 1 interval of length 56.
 
 ## Why 56
@@ -76,15 +77,9 @@ pairing of their own. Up to $10^9$ no such arc exists.
   found no source for this question. This is not a proof that the question
   is new.
 - A proof for all $n \geq 29$ must show that no arc from 57 or from a
-  smaller odd number can close, at any distance. It is not known that
-  $57^2 + k^2$ is prime for infinitely many $k$, so present methods do not
-  reach statements of this kind. An elementary argument is not excluded,
-  but none was found.
-- An exploratory probability model (`code/explore/model.c`) does not
-  predict the stop at $n = 29$: it gives an expected count of about 43 at
-  $n = 29$ and a decay only beyond $n \approx 150$. This suggests that the
-  stop at 56 comes from the particular numbers 51 to 58 and not from an
-  average effect. The model was run by one program and was not rechecked.
+  smaller odd number can close, at any distance (Lemma 3). The candidate
+  arcs form an infinite family, so no finite computation settles the
+  question. An elementary argument is not excluded, but none was found.
 
 ## Layout
 
@@ -95,7 +90,7 @@ pairing of their own. Up to $10^9$ no such arc exists.
 | `code/example.py` | Builds one valid pairing and checks it |
 | `code/interval_search.c` | Search for intervals with a valid pairing, length cap 126 |
 | `code/interval_search_chunked.c` | A separate implementation of the same search, length cap 510, for runs in chunks |
-| `code/explore/` | Exploratory programs: probability model and sieve graphs. Not reviewed |
+| `code/explore/periodic.c` | The same search on a sieve graph: pairs with no prime factor from a given set. Exploratory; no statement in this file depends on it |
 | `results/` | Output of the runs reported above |
 
 ## Running the programs
@@ -103,15 +98,23 @@ pairing of their own. Up to $10^9$ no such arc exists.
 ```
 python3 code/count.py 60
 python3 code/example.py 28
-clang -O2 -o interval_search code/interval_search.c
-./interval_search 1000000000
-clang -O2 -o interval_search_chunked code/interval_search_chunked.c
-./interval_search_chunked 1 250000000 1000000000
+
+mkdir -p code/bin
+clang -O2 -o code/bin/interval_search code/interval_search.c
+clang -O2 -o code/bin/interval_search_chunked code/interval_search_chunked.c
+
+code/bin/interval_search 1000000000
+
+code/bin/interval_search_chunked 1 250000000 1000000000
+code/bin/interval_search_chunked 250000001 250000000 1000000000
+code/bin/interval_search_chunked 500000001 250000000 1000000000
+code/bin/interval_search_chunked 750000001 250000000 1000000000
 ```
 
 `interval_search 1000000000` takes about 12 minutes on one core and prints
-a progress line for every $10^7$ starting points. The chunked program takes
-about 5 minutes for each quarter of the range.
+a progress line for every $10^7$ starting points. Each of the four chunked
+runs takes about 5 minutes; they can run at the same time. The files in
+`results/` are the outputs of these commands.
 
 ## Status and caveats
 
@@ -119,6 +122,15 @@ about 5 minutes for each quarter of the range.
 - The computations are exact: integer arithmetic and a deterministic
   primality test for 64-bit integers.
 - No human referee has checked the lemmas or the programs.
+
+## Corrections and solutions
+
+If you find an error, an earlier source for this question, a proof or a
+counterexample, please open an issue.
+
+## How to cite
+
+See [CITATION.cff](CITATION.cff).
 
 ## License
 
