@@ -1,0 +1,4 @@
+starts [500000001, 750000001), S =
+max length for starts>=100: 18
+max matchable length = 18 (first found at start 731591535), CAP=510
+count of matchable intervals by length 2,4,...: 16668633 1533808 249421 58304 8680 1281 200 39 9
