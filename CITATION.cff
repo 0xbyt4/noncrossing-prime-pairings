@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this question, the data or the programs, please cite this repository."
+title: "noncrossing-prime-pairings: non-crossing pairings of 1..2n with prime sums of squares"
+type: software
+authors:
+  - name: "0xbyt4"
+license: Apache-2.0
+repository-code: "https://github.com/0xbyt4/noncrossing-prime-pairings"
+keywords:
+  - integer sequences
+  - non-crossing matchings
+  - primes
+  - sums of two squares
