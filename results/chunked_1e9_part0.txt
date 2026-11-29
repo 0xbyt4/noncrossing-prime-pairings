@@ -8,7 +8,7 @@ start 52: longest matchable interval length 0
 start 51: longest matchable interval length 0
 start 50: longest matchable interval length 2
 R = lengths t*2 with [1..2t] matchable: 0 2 4 6 8 10 14 16 18 20 24 26 28 30 32 34 36 38 40 42 44 46 48 50 52 54 56
-starts [1, 250000001), S =
+starts [1, 250000001)
 max length for starts>=100: 20
-max matchable length = 56 (first found at start 1), CAP=510
+max matchable length = 56 (largest start with this length: 1), CAP=510
 count of matchable intervals by length 2,4,...: 18428240 1882355 340222 88629 15059 2533 423 90 32 12 11 15 16 15 20 16 13 12 16 13 11 11 9 8 6 4 2 1
